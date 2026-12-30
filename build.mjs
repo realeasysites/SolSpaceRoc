@@ -1,0 +1,69 @@
+import {writeFileSync as W} from 'node:fs';
+import {A,buy,INTRO,classes,moods,prices,faq} from './src/data.mjs';
+const by=Object.fromEntries(classes.map(c=>[c.k,c]));
+const sched=k=>`/schedule.html?class=${k}`;
+const ext='target="_blank" rel="noopener"';
+const page=(file,title,desc,body,js='')=>W('public/'+file,`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:image" content="https://solspaceroc.onrender.com/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF8E7"><link rel="icon" href="/img/icon.png"><link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="preview">Preview made for Solspace by Real Easy Sites. Booking buttons open Solspace’s real Arketa checkout.</p>
+<header class="top"><a class="logo" href="/" aria-label="Solspace home"><img src="/img/logo-blue.png" alt="Solspace" width="900" height="271"></a>
+<nav aria-label="Main"><a href="/schedule.html">Schedule</a><a href="/pricing.html">Pricing</a><a href="/first-visit.html">First visit</a><a href="${A}/account" ${ext} class="login">Log in</a></nav>
+<a class="btn sun" href="${buy(INTRO)}" ${ext}>2 classes for $40</a></header>
+<main id="main">${body}</main>
+<footer><div class="f1"><img src="/img/logo-ink.png" alt="Solspace" width="900" height="271" loading="lazy"><address>34 Elton St, Suite 201<br>Rochester, NY 14607</address>
+<p><a href="tel:+15856326653">585-632-6653</a><br><a href="mailto:info@solspaceroc.com">info@solspaceroc.com</a></p>
+<p><a href="https://www.instagram.com/solspaceroc" ${ext}>Instagram</a><br><a href="https://facebook.com/solspaceroc" ${ext}>Facebook</a><br><a href="https://tiktok.com/@solspaceroc" ${ext}>TikTok</a></p></div>
+<div class="f2"><span>© 2026 Solspace, LLC. <a href="https://www.solspaceroc.com/new-pagef1aa27d2" ${ext}>Terms</a> <a href="https://www.solspaceroc.com/new-page8bda2892" ${ext}>Privacy</a></span><a href="https://getrealeasysites.com" ${ext}>Website by Real Easy Sites</a></div></footer>
+${js?`<script>${js}</script>`:''}</body></html>`);
+
+const moodResult=m=>`<div class="shot" style="background-image:url(/img/${m.img}.webp)"></div><div class="say"><h3>${m.a}</h3><p>${m.t}</p>${m.c.map(k=>`<a class="btn ink" href="${sched(k)}">See ${by[k].n} times</a>`).join('')}</div>`;
+
+page('index.html','Solspace | Pilates and yoga in Rochester, NY','Reformer Pilates, mat Pilates and yoga at 34 Elton St in Rochester. New clients get two classes for $40.',`
+<section class="window hero" aria-label="Welcome">
+ <div class="p title"><h1>Find your sol</h1><p>Reformer, mat Pilates and yoga in a sunny old factory on Elton Street.</p></div>
+ <div class="p ph a" role="img" aria-label="A reformer class with legs lifted in morning sun" style="background-image:url(/img/reformers.webp)"></div>
+ <a class="p deal" href="${buy(INTRO)}" ${ext}><b>$40</b><span>Two classes, any room, for new clients</span><u>Get the deal</u></a>
+ <div class="p ph b" role="img" aria-label="The reformer room and its factory windows" style="background-image:url(/img/room.webp)"></div>
+ <a class="p go" href="/schedule.html"><u>See this week’s classes</u></a>
+</section>
+<section class="wrap pick"><h2>Which one sounds like you?</h2><p class="lead">Tap a window and we’ll point you to the right class.</p>
+ <div class="window finder"><div class="opts" role="group" aria-label="Pick what you want">${moods.map((m,i)=>`<button type="button" class="p" aria-pressed="${i==0}" data-i="${i}">${m.q}</button>`).join('')}</div>
+ <div class="p result" aria-live="polite">${moodResult(moods[0])}</div></div></section>
+<section class="wrap classes"><h2>Two rooms, eight classes</h2>
+ <div class="rooms">${['Reformer room','Mat room'].map(r=>`<div><h3>${r}</h3><ul>${classes.filter(c=>c.room==r).map(c=>`<li><div><h4>${c.n}${c.tag?`<em>${c.tag}</em>`:''}${c.heat?'<em class="hot">Heated</em>':''}</h4><p>${c.d}</p></div><a href="${sched(c.k)}" aria-label="${c.n} times">${c.min?c.min+' min. ':''}<u>See times</u></a></li>`).join('')}</ul></div>`).join('')}</div></section>
+<section class="own"><img src="/img/owners.webp" width="427" height="640" alt="Taylor and Sam, owners of Solspace, on a reformer in front of the studio’s windows" loading="lazy">
+ <div><h2>Taylor and Sam built this place</h2><p>Taylor started in Pilates in Brooklyn, teaching at East River Pilates, and also runs Beaute House here in Rochester. Sam is a clinical pharmacist who found Pilates while managing her own stress, and has spent over 12 years caring for patients.</p><p>They opened Solspace in December 2026 so every body has somewhere warm to move. Kara, a senior certified instructor, brings the strength work and a sharp eye for the reformer.</p></div></section>
+<section class="wrap bar"><div><h2>Stay for coffee</h2><p class="lead">The coffee bar is open to members before and after class.</p><dl><dt>Sol Coffee</dt><dd>Slow-steeped pour over</dd><dt>Cold Brew</dt><dd>Slow-steeped and smooth</dd><dt>Matcha Latte</dt><dd>Ceremonial grade, hot or iced</dd><dt>Solspace Blue Drink</dt><dd>Blue spirulina and black tea latte</dd><dt>Ballerina Farms Hot Chocolate</dt><dd>With house-made whipped cream</dd></dl></div>
+ <img src="/img/coffee.webp" width="1100" height="1225" alt="A client drinking coffee on a reformer box" loading="lazy"></section>
+<section class="find"><div class="wrap"><h2>We’re upstairs</h2><div class="cols"><p>34 Elton Street, Suite 201. Go in the door next to Fiamma and up two flights of stairs. We’re down the hall on the left, right above NOTA Beauty.</p><p>Park in the big lot behind the building, the small lot out front, or on the street.</p><p><a class="btn ink" href="https://www.google.com/maps/dir/?api=1&destination=34+Elton+St+Rochester+NY+14607" ${ext}>Get directions</a><a class="btn line" href="/first-visit.html">What to know first</a></p></div></div></section>`,
+`const R=${JSON.stringify(moods.map(moodResult))};const b=[...document.querySelectorAll('.opts button')],o=document.querySelector('.result');b.forEach(x=>x.onclick=()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));o.innerHTML=R[x.dataset.i];if(innerWidth<800)o.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})`);
+
+page('schedule.html','Class schedule | Solspace','See live class times at Solspace in Rochester and book your spot.',`
+<section class="wrap sch"><h1>Class schedule</h1><p class="lead" id="what">Every class this week. Pick one to see only its times.</p>
+<div class="chips" role="group" aria-label="Show one class"><button type="button" data-k="" aria-pressed="true">All classes</button><button type="button" data-k="new" aria-pressed="false">New to Pilates</button>${classes.map(c=>`<button type="button" data-k="${c.k}" aria-pressed="false">${c.n}</button>`).join('')}</div>
+<p class="tip"><b>First time here?</b> Get <a href="${buy(INTRO)}" ${ext}>two classes for $40</a> first, then book with your credits.</p>
+<iframe id="sutraWidgetIframe" title="Live class schedule from Arketa" src="about:blank" allow="payment;fullscreen" allowfullscreen></iframe>
+<p class="alt">Schedule not loading? <a id="alt" href="${A}/schedule" ${ext}>Open it in a new tab</a> or call <a href="tel:+15856326653">585-632-6653</a>.</p></section><script src="https://app.arketa.co/scripts/embed.js" defer></script>`,
+`const C=${JSON.stringify(Object.fromEntries([...classes.map(c=>[c.k,[c.ids,c.n,c.d]]),['new',[by.mat.ids+','+by.foundations.ids,'Mat and Foundations','The two classes to start with. No experience needed.']]]))};const b=[...document.querySelectorAll('.chips button')],f=document.getElementById('sutraWidgetIframe'),w=document.getElementById('what'),W0=w.textContent;function show(k,push){if(!C[k])k='';b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k));const q=k?'?serviceId='+C[k][0]:'';f.contentWindow?f.contentWindow.location.replace('https://app.arketa.co/iframe/solspacestudio18/schedule'+q):0;document.getElementById('alt').href='${A}/schedule'+q;w.textContent=k?C[k][1]+'. '+C[k][2]:W0;if(push)history.replaceState(null,'',k?'?class='+k:location.pathname)}b.forEach(x=>x.onclick=()=>show(x.dataset.k,1));show(new URLSearchParams(location.search).get('class')||'')`);
+
+page('pricing.html','Pricing | Solspace','Class prices at Solspace in Rochester. New clients get two classes for $40.',`
+<section class="wrap pr"><h1>Pricing</h1><p class="lead">Each button goes straight to that one option. Arketa adds a processing fee at checkout, so the $40 deal comes to $41.50.</p>
+${prices.map((g,i)=>`<div class="tier${i?'':' new'}"><div><h2>${g.h}</h2><p>${g.note}</p></div><ul>${g.items.map(([n,p,u,d,id])=>`<li><div><h3>${n}</h3>${d?`<p>${d}</p>`:''}</div><b>$${p}<small>${u}</small></b><a class="btn ${i?'line':'ink'}" href="${buy(id)}" ${ext} aria-label="Buy ${n}, $${p}">Buy</a></li>`).join('')}</ul></div>`).join('')}
+<p class="alt">Want a gift card? <a href="${A}/pricing" ${ext}>Buy one on Arketa</a>.</p></section>`);
+
+page('first-visit.html','Your first visit | Solspace','Where to start, what to wear and how to find Solspace at 34 Elton St in Rochester.',`
+<section class="wrap fv"><h1>Your first visit</h1><div class="split"><div class="qa">${faq.map(([q,a])=>`<details${q==faq[0][0]?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+<form id="ask"><h2>Ask us anything</h2><label>Name<input name="name" autocomplete="name" required></label><label>Phone or email<input name="contact" required></label><label>I’m interested in<select name="topic"><option>Not sure where to start</option>${classes.map(c=>`<option>${c.n}</option>`).join('')}<option>Memberships</option><option>Private event</option></select></label><label>Your question<textarea name="msg" rows="4" required></textarea></label><button class="btn ink">Send question</button><p class="done" role="status"></p></form></div></section>`,
+`document.getElementById('ask').onsubmit=e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));let ok=1;try{const a=JSON.parse(localStorage.solspaceDemo||'[]');a.unshift({...d,id:Date.now(),at:new Date().toISOString(),status:'New'});localStorage.solspaceDemo=JSON.stringify(a)}catch(x){ok=0}f.querySelector('.done').innerHTML=ok?'Preview only: this was saved in your browser, not sent to the studio. <a href="/admin/">See it in the dashboard</a>.':'Your browser blocked saving. Call 585-632-6653 instead.';if(ok)f.reset()}`);
+
+W('public/admin/index.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Question inbox (sample) | Solspace</title><link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/site.css"></head><body class="adm"><header class="top"><a class="logo" href="/"><img src="/img/logo-blue.png" alt="Solspace" width="900" height="271"></a><a class="btn line" href="/first-visit.html">Back to site</a></header><main class="wrap"><h1>Question inbox</h1><p class="lead">Sample data. On the finished site this is behind a password, and every new question emails you.</p><div class="chips" id="fl"></div><div id="list"></div></main><script>
+const S=['New','Replied','Booked','Not a fit'],T=Date.now(),H=36e5;const sample=[{id:1,name:'Sample: Dana',contact:'585-555-0142',topic:'Not sure where to start',msg:'Never done Pilates and nervous about the machine. Which class first?',at:new Date(T-2*H).toISOString(),status:'New'},{id:2,name:'Sample: Priya',contact:'priya@example.com',topic:'Memberships',msg:'Can I switch from 4 classes a month to 8 partway through?',at:new Date(T-26*H).toISOString(),status:'Replied'},{id:3,name:'Sample: Marcus',contact:'585-555-0177',topic:'Private event',msg:'Looking for a private mat class for 8 people in February.',at:new Date(T-50*H).toISOString(),status:'New'}];
+let mem;const get=()=>{if(mem)return mem;try{mem=[...JSON.parse(localStorage.solspaceDemo||'[]'),...sample]}catch(e){mem=[...sample]}return mem},save=()=>{try{localStorage.solspaceDemo=JSON.stringify(mem.filter(x=>x.id>1000))}catch(e){}};let cur='All';
+const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function draw(){const L=get(),fl=document.getElementById('fl'),l=document.getElementById('list');fl.replaceChildren(...['All',...S].map(s=>{const b=E('button','',s+' '+(s=='All'?L.length:L.filter(x=>x.status==s).length));b.setAttribute('aria-pressed',s==cur);b.onclick=()=>{cur=s;draw()};return b}));const v=L.filter(x=>cur=='All'||x.status==cur);l.replaceChildren(...(v.length?v.map(x=>{const a=E('article'),h=E('div');h.append(E('h2','',x.name),E('p','m',x.topic+', '+new Date(x.at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),E('p','',x.msg));const mail=x.contact.includes('@'),c=E('a','btn ink',mail?'Email':'Text');c.href=(mail?'mailto:':'sms:')+x.contact;c.setAttribute('aria-label',c.textContent+' '+x.name);const s=E('select');s.setAttribute('aria-label','Status');S.forEach(o=>s.append(new Option(o,o,0,o==x.status)));s.onchange=()=>{x.status=s.value;save();draw()};const d=E('button','btn line','Delete');d.onclick=()=>{mem=mem.filter(y=>y!==x);save();draw()};const r=E('div','r');r.append(c,s,d);a.append(h,r);return a}):[E('p','lead','Nothing here. Pick another tab to see the rest.')]))}draw()</script></body></html>`);
+W('public/robots.txt','User-agent: *\nDisallow: /\n');
+console.log('built');
