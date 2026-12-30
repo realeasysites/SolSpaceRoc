@@ -37,6 +37,6 @@ form{background:var(--sky);padding:clamp(20px,3vw,32px);display:grid;gap:16px}fo
 @media(max-width:800px){.f1{grid-template-columns:1fr 1fr}address{font-size:.98rem}}
 
 .rooms img{width:100%;aspect-ratio:4/3;object-fit:cover;border:9px solid var(--ink);margin-bottom:22px}
-.duo{display:grid;grid-template-columns:1.7fr 1fr;gap:7px;background:var(--ink);border:9px solid var(--ink)}.duo img{width:100%;height:100%;object-fit:cover;min-height:0}.bar{grid-template-columns:1fr minmax(0,560px)}
+.cafe{width:100%;border:9px solid var(--ink)}.bar{grid-template-columns:1fr minmax(0,560px)}
 .props{display:grid;grid-template-columns:1.4fr 1fr;gap:7px;background:var(--ink);border:9px solid var(--ink);margin-top:28px;height:clamp(200px,32vw,420px)}.props img{width:100%;height:100%;object-fit:cover;min-height:0}
 @media(max-width:800px){.bar{grid-template-columns:minmax(0,1fr)}}
