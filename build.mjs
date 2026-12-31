@@ -18,6 +18,7 @@ const page=(file,title,desc,body,js='')=>W('public/'+file,`<!doctype html>
 <p><a href="tel:+15856326653">585-632-6653</a><br><a href="mailto:info@solspaceroc.com">info@solspaceroc.com</a></p>
 <p><a href="https://www.instagram.com/solspaceroc" ${ext}>Instagram</a><br><a href="https://facebook.com/solspaceroc" ${ext}>Facebook</a><br><a href="https://tiktok.com/@solspaceroc" ${ext}>TikTok</a></p></div>
 <div class="f2"><span>© 2026 Solspace, LLC. <a href="https://www.solspaceroc.com/new-pagef1aa27d2" ${ext}>Terms</a> <a href="https://www.solspaceroc.com/new-page8bda2892" ${ext}>Privacy</a></span><a href="https://getrealeasysites.com" ${ext}>Website by Real Easy Sites</a></div></footer>
+<a class="call" href="tel:+15856326653" aria-label="Call Solspace, 585-632-6653">Call 585-632-6653</a>
 ${js?`<script>${js}</script>`:''}</body></html>`);
 
 const moodResult=m=>`<div class="shot" style="background-image:url(/img/${m.img}.webp)"></div><div class="say"><h3>${m.a}</h3><p>${m.t}</p>${m.c.map(k=>`<a class="btn ink" href="${sched(k)}">See ${by[k].n} times</a>`).join('')}</div>`;
